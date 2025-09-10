@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Media in Crisis Communication</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        /* Circles (nodes) */
+        radial-gradient(circle at 20px 20px, rgba(255,255,255,0.1) 4px, transparent 5px),
+        radial-gradient(circle at 100px 100px, rgba(255,255,255,0.1) 4px, transparent 5px),
+        radial-gradient(circle at 180px 180px, rgba(255,255,255,0.1) 4px, transparent 5px),
+        /* Horizontal lines */
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 1px, transparent 1px, transparent 20px),
+        /* Vertical lines */
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 1px, transparent 1px, transparent 20px),
+        /* Original gradient background */
+        linear-gradient(135deg, #6b46c1, #4c6ef5, #3b5bdb);
+      background-repeat: repeat;
+      background-size: 200px 200px;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      z-index: 2;
+      position: relative;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      font-size: 2.4rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      padding: 8px 0;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    nav a:after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(to right, #a78bfa, #60a5fa);
+      transition: width 0.3s;
+    }
+
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 0;
+      margin-bottom: 50px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .info-section {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 40px;
+      color: #e0e7ff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .info-section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .info-section p {
+      margin-bottom: 1.5em;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    .info-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s;
+      text-align: center;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .benefit-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+
+    .benefit-card p {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Team Members Section */
+    .team-list {
+      max-width: 400px;
+      margin: 0 auto 40px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px 40px;
+      color: #e0e7ff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    .team-list h2 {
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .team-list ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .team-list li {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 20px;
+      color: rgba(255, 255, 255, 0.7);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-links a {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .info-section {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats,
+      .benefits {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .stat-card,
+      .benefit-card {
+        width: 100%;
+        max-width: 350px;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+      }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0.6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-broadcast-tower"></i>
+        CrisisConnect
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Social Media in Times of Crisis</h1>
+      <p>How digital platforms transform communication during emergencies and disasters</p>
+    </section>
+
+    <section class="info-section">
+      <h2>The Power of Social Media in Crisis</h2>
+      <p>
+        Social media has truly changed the way people share and receive information, especially during calamities and the COVID-19 pandemic. Before, families and communities only depended on TV, radio, and newspapers for updates. While those were helpful, the information was often delayed. Now, with just a phone and an internet connection, important news is available almost instantly.
+      </p>
+
+      <p>
+        For families, social media is a lifeline. Instead of waiting for news reports, they can easily message loved ones or post online to check if everyone is safe. It also provides emotional support when people share stories, advice, or words of encouragement during difficult times. This quick communication reduces worry and helps families feel more connected.
+      </p>
+
+      <p>
+        Social workers also benefit greatly. They can post about relief operations, emergency hotlines, and community services in real time. This makes it easier for them to reach more people without having to go house-to-house or wait for printed announcements. Because of this, help can arrive faster to those who need it most.
+      </p>
+
+      <p>
+        The government also uses social media to spread urgent updates such as weather advisories, safety protocols, and vaccination schedules. These quick posts prevent confusion and stop the spread of misinformation. People can also directly interact with official pages, making communication more two-way compared to traditional media.
+      </p>
+
+      <p>
+        Unlike in the past, when updates were slower and sometimes limited, today's digital platforms make information immediate and accessible to almost everyone. Social media doesn't just connect people—it helps communities act faster, stay safe, and support one another in times of crisis.
+      </p>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number" data-target="89%">0</div>
+        <div class="stat-label">of people use social media during emergencies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="5.24B">0</div>
+        <div class="stat-label">social media users worldwide</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="70%">0</div>
+        <div class="stat-label">faster information sharing than traditional media</div>
+      </div>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>For Families</h3>
+        <p>
+          Instant communication with loved ones, emotional support networks, and real-time safety updates during crises.
+        </p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <h3>For Social Workers</h3>
+        <p>
+          Efficient coordination of relief efforts, wider reach for assistance programs, and real-time resource allocation.
+        </p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <h3>For Government</h3>
+        <p>
+          Direct communication with citizens, rapid dissemination of critical information, and countering misinformation.
+        </p>
+      </div>
+    </div>
+
+    <!-- Team Members Section moved to very bottom, just before footer -->
+    <section class="team-list">
+      <h2>Team Members</h2>
+      <ul>
+        <li>John Andrew Luis</li>
+        <li>Nolan Andres</li>
+        <li>Zeymour Pascual</li>
+        <li>Kyle Sy</li>
+        <li>Genesis Lumacday</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p>&copy; 2023 CrisisConnect. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple animation for stats
+    document.addEventListener("DOMContentLoaded", function () {
+      const statNumbers = document.querySelectorAll(".stat-number");
+
+      statNumbers.forEach((stat) => {
+        const targetStr = stat.getAttribute("data-target") || stat.textContent;
+        const match = targetStr.match(/^([\d.]+)([a-zA-Z%]*)$/);
+        if (!match) return;
+
+        const targetNum = parseFloat(match[1]);
+        const suffix = match[2] || "";
+        let current = 0;
+        const steps = 50;
+        const increment = targetNum / steps;
+
+        const updateNumber = () => {
+          if (current < targetNum) {
+            current += increment;
+            if (current > targetNum) current = targetNum;
+            stat.textContent = current.toFixed(2).replace(/\.?0+$/, "") + suffix;
+            setTimeout(updateNumber, 50);
+          } else {
+            stat.textContent = targetNum + suffix;
+          }
+        };
+
+        stat.textContent = "0" + suffix;
+        setTimeout(updateNumber, 500);
+      });
+
+      // Add animation to benefit cards on scroll
+      const benefitCards = document.querySelectorAll(".benefit-card");
+
+      function checkScroll() {
+        benefitCards.forEach((card) => {
+          const cardPosition = card.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+
+          if (cardPosition < screenPosition) {
+            card.style.opacity = 1;
+            card.style.transform = "translateY(0)";
+          }
+        });
+      }
+
+      // Set initial state for animation
+      benefitCards.forEach((card) => {
+        card.style.opacity = 0;
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+      });
+
+      window.addEventListener("scroll", checkScroll);
+      checkScroll(); // Check on load
+    });
+  </script>
+</body>
+</html>
